@@ -625,7 +625,7 @@ make e2e                                   # local, contra a stack de pé
 # relatório do que aconteceu nos cenários: data/e2e/report.json; resultado: data/e2e/junit.xml
 ```
 
-No GitHub: workflow **E2E** (`.github/workflows/e2e.yml`), manual (`workflow_dispatch`) e noturno. Sobe só `zookeeper kafka minio postgres spark-master` no runner, roda `make e2e` e publica o relatório como artefato.
+No GitHub: workflow **E2E** (`.github/workflows/e2e.yml`), manual (`workflow_dispatch`); o agendamento noturno foi desligado depois da banca. Sobe só `zookeeper kafka minio postgres spark-master` no runner, roda `make e2e` e publica o relatório como artefato.
 
 **Atenção local:** os cenários de falha param e religam os containers `kafka` e `postgres` da stack de desenvolvimento (~1 min cada). Não rode com um stream de desenvolvimento ou com o Superset em uso.
 
