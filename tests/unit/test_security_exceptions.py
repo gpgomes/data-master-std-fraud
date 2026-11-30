@@ -122,8 +122,9 @@ class TestWorkflow:
     def text(self) -> str:
         return WORKFLOW.read_text(encoding="utf-8")
 
-    def test_runs_on_prs_and_on_a_schedule(self, text):
-        assert "pull_request:" in text and "schedule:" in text
+    def test_runs_on_push_and_prs(self, text):
+        # O agendamento semanal foi desligado depois da banca; o gate segue em push/PR.
+        assert "push:" in text and "pull_request:" in text
 
     def test_every_blocking_scan_reads_the_exceptions(self, text):
         for command in ("check", "pip-audit-args", "gitleaksignore", "trivyignore"):

@@ -2,13 +2,12 @@ name: E2E
 
 # Teste ponta a ponta (issue #57): sobe a stack mínima (Kafka, MinIO, Postgres e o container do
 # Spark, sem workers, Airflow nem Superset), roda o batch e o stream de verdade num namespace isolado
-# (e2e-*) e verifica as invariantes de dados e os cenários de falha. Manual e noturno: é pesado
-# demais para cada PR, que continua com o `ci.yml` (lint + unitários).
+# (e2e-*) e verifica as invariantes de dados e os cenários de falha. Só manual: é pesado demais
+# para cada PR, que continua com o `ci.yml` (lint + unitários). O agendamento noturno foi desligado
+# depois da banca (30/11/2026); para religar, devolver o bloco `schedule` com `cron: "0 6 * * *"`.
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "0 6 * * *" # 03h em Brasília
 
 concurrency:
   group: e2e-${{ github.ref }}
